@@ -124,3 +124,10 @@ copy-paste usable anywhere.
 ## License
 
 [MIT](LICENSE)
+
+## Tests
+
+    python3 -m unittest discover -s tests -v
+
+Plain `unittest`, no dependencies; CI runs the same command. The tests build small `.docx` files in memory
+(tables with merged/nested cells, content controls, footnotes, header/footer, section filtering, CLI errors).
