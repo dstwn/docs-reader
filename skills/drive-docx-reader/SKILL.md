@@ -20,6 +20,11 @@ of retrying `read_file`.
 2. Call `get_file_metadata(id)` first — report title/size/mimeType only.
    Do not call `read_file` / `export_file` yet.
 3. If `mimeType = ...wordprocessingml.document` (`.docx`):
+   - First try the connector's text reader if it has one: the claude.ai Google Drive connector's
+     `read_file_content` accepts `.docx` and returns converted text (tested on a 271 KB BRD: about
+     8k tokens, tables kept as Markdown tables), so no download is needed. Use the extractor below only
+     when that tool is missing, fails, or returns garbled/truncated text ("may be incomplete for very
+     large files"), or when you want just one section (`--section`).
    - Do NOT `read_file` (fails/binary).
    - Do NOT send `export_file` / `download_file` output to the LLM.
    - Download bytes to `/tmp` via local tooling (NOT into LLM context),
