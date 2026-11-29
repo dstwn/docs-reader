@@ -28,6 +28,8 @@ of retrying `read_file`.
      `python3 scripts/extract.py /tmp/file.docx -o /tmp/file.md`
 4. Read `/tmp/file.md` per section, not the whole file:
    `python3 scripts/extract.py /tmp/file.docx --section 6`
+   If the section isn't found the extractor prints `warning: section ... not found` on stderr and returns the
+   whole document, so check stderr before trusting a filtered read.
 5. Don't `list_comments` / export PDF unless explicitly asked.
 
 ## What the extractor drops (not content, safe)
@@ -40,6 +42,8 @@ of retrying `read_file`.
 ## What it preserves (same content, lossless text)
 
 - Order, section numbers, requirement IDs
+- Content-control (`w:sdt`) text, nested tables, merged cells (columns stay aligned), `|` escaped in cells
+- Footnotes/endnotes and header/footer (once, deduplicated) at the end; skip them with `--no-notes`
 - Tables → compact Markdown `| a | b |` (not XML)
 - List/bullet levels
 
